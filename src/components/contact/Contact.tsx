@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { PortfolioConfig } from '../../types';
-import { api } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 
 interface ContactProps {
@@ -12,7 +11,7 @@ export const Contact: React.FC<ContactProps> = ({ config }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'fallback'>('idle');
+  const [status, setStatus] = useState<'idle' | 'opening'>('idle');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,35 +23,12 @@ export const Contact: React.FC<ContactProps> = ({ config }) => {
       return;
     }
 
-    setStatus('sending');
-
-    const success = await api.sendContactMessage({
-      name: trimmedName,
-      email: trimmedEmail,
-      message: trimmedMessage,
-    });
-
-    if (success) {
-      setStatus('success');
-      showToast('Message sent successfully!', 'success');
-      setName('');
-      setEmail('');
-      setMessage('');
-      setTimeout(() => setStatus('idle'), 3000);
-    } else {
-      // Fallback to mailto
-      setStatus('fallback');
-      showToast('Opening mail client...', 'info');
-      setTimeout(() => {
-        window.location.href = `mailto:${config.email || 'parane.enzo@gmail.com'}?subject=Inquiry from ${encodeURIComponent(
-          trimmedName
-        )}&body=${encodeURIComponent(trimmedMessage)}%0A%0AReply to: ${encodeURIComponent(trimmedEmail)}`;
-        setName('');
-        setEmail('');
-        setMessage('');
-        setStatus('idle');
-      }, 1000);
-    }
+    const subject = encodeURIComponent(`Inquiry from ${trimmedName}`);
+    const body = encodeURIComponent(`${trimmedMessage}\n\nReply to: ${trimmedEmail}`);
+    setStatus('opening');
+    showToast('Opening your email app...', 'info');
+    window.location.href = `mailto:${config.email || 'parane.enzo@gmail.com'}?subject=${subject}&body=${body}`;
+    setTimeout(() => setStatus('idle'), 1500);
   };
 
   return (
@@ -114,22 +90,16 @@ export const Contact: React.FC<ContactProps> = ({ config }) => {
 
               <button
                 type="submit"
-                disabled={status === 'sending'}
+                disabled={status === 'opening'}
                 className={`w-full inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl text-xs font-mono tracking-widest uppercase transition-all duration-300 ${
-                  status === 'success'
-                    ? 'bg-emerald-600 text-white shadow-md'
-                    : status === 'sending' || status === 'fallback'
+                  status === 'opening'
                     ? 'bg-accent text-white opacity-90 shadow-md'
                     : 'bg-accent text-white shadow-md hover:opacity-90 active:scale-[0.98]'
                 }`}
               >
                 <span>
-                  {status === 'sending'
-                    ? 'Sending...'
-                    : status === 'success'
-                    ? 'Message Saved!'
-                    : status === 'fallback'
-                    ? 'Opening Mail Client...'
+                  {status === 'opening'
+                    ? 'Opening Email App...'
                     : 'Send Message'}
                 </span>
               </button>

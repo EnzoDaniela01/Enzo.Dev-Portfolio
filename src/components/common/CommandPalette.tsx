@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../../context/ThemeContext';
 import { useToast } from '../../context/ToastContext';
 import { Project } from '../../types';
@@ -30,7 +29,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const { toggleTheme, theme } = useTheme();
   const { showToast } = useToast();
-  const navigate = useNavigate();
 
   const commands: CommandItem[] = [
     // Navigation
@@ -148,16 +146,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       category: 'System',
       action: () => {
         toggleTheme();
-        onClose();
-      },
-    },
-    {
-      id: 'sys-admin',
-      label: 'Open Admin Control Room',
-      category: 'System',
-      shortcut: 'Ctrl+Alt+A',
-      action: () => {
-        navigate('/admin');
         onClose();
       },
     },
