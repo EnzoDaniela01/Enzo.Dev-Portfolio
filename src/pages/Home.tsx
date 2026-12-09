@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { PortfolioConfig, Project, Experience, GalleryItem } from '../types';
 import {
   DEFAULT_CONFIG,
@@ -7,7 +7,6 @@ import {
   DEFAULT_EXPERIENCES,
   DEFAULT_GALLERY,
 } from '../services/mockData';
-import { api } from '../services/api';
 import { Navbar } from '../components/common/Navbar';
 import { Footer } from '../components/common/Footer';
 import { ScrollProgress } from '../components/common/ScrollProgress';
@@ -34,27 +33,17 @@ const DUPLICATE_GSDC_GALLERY_TITLES = new Set([
 
 export const Home: React.FC = () => {
   const location = useLocation();
-  const navigate = useNavigate();
-
-  const [config, setConfig] = useState<PortfolioConfig>(DEFAULT_CONFIG);
-  const [projects, setProjects] = useState<Project[]>(DEFAULT_PROJECTS);
-  const [experiences, setExperiences] = useState<Experience[]>(DEFAULT_EXPERIENCES);
-  const [gallery, setGallery] = useState<GalleryItem[]>(DEFAULT_GALLERY);
+  const config: PortfolioConfig = DEFAULT_CONFIG;
+  const projects: Project[] = DEFAULT_PROJECTS;
+  const experiences: Experience[] = DEFAULT_EXPERIENCES;
+  const gallery: GalleryItem[] = DEFAULT_GALLERY.filter((item) =>
+    !DUPLICATE_GSDC_GALLERY_TITLES.has(item.title)
+  );
 
   const [activeSection, setActiveSection] = useState<string>('');
   const [modalImage, setModalImage] = useState<{ src: string; alt: string } | null>(null);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [selectedCaseStudyProject, setSelectedCaseStudyProject] = useState<Project | null>(null);
-
-  // Fetch portfolio data
-  useEffect(() => {
-    api.getPortfolio().then((data) => {
-      setConfig(data.config);
-      setProjects(data.projects);
-      setExperiences(data.experiences);
-      setGallery(data.gallery.filter((item) => !DUPLICATE_GSDC_GALLERY_TITLES.has(item.title)));
-    });
-  }, []);
 
   // Clean URL initial scrolling
   useEffect(() => {
@@ -107,20 +96,17 @@ export const Home: React.FC = () => {
     };
   }, []);
 
-  // Global Shortcuts: Cmd+K / Ctrl+K and Ctrl+Alt+A
+  // Global shortcut: Cmd+K / Ctrl+K
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setIsCommandPaletteOpen((prev) => !prev);
-      } else if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'a') {
-        e.preventDefault();
-        navigate('/admin');
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [navigate]);
+  }, []);
 
   const handleOpenImageModal = (src: string, alt: string) => {
     setModalImage({ src, alt });
