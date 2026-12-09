@@ -51,6 +51,7 @@ export interface GalleryItem {
   title: string;
   description?: string;
   imageUrl: string;
+  videoUrl?: string;
   sortOrder: number;
 }
 

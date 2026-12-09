@@ -26,6 +26,12 @@ import { Certifications } from '../components/certifications/Certifications';
 import { Gallery } from '../components/gallery/Gallery';
 import { Contact } from '../components/contact/Contact';
 
+const DUPLICATE_GSDC_GALLERY_TITLES = new Set([
+  'GSDC IGNITE: CELEBRATE! — At the Table',
+  'GSDC IGNITE: CELEBRATE! — Good Company',
+  'GSDC IGNITE: CELEBRATE! — Team Gathering',
+]);
+
 export const Home: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -46,7 +52,7 @@ export const Home: React.FC = () => {
       setConfig(data.config);
       setProjects(data.projects);
       setExperiences(data.experiences);
-      setGallery(data.gallery);
+      setGallery(data.gallery.filter((item) => !DUPLICATE_GSDC_GALLERY_TITLES.has(item.title)));
     });
   }, []);
 

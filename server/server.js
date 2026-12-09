@@ -251,6 +251,25 @@ const DEFAULT_GALLERY = [
         description: "With my OJT supervisor who mentored our team on IT support and web development throughout the program.",
         imageUrl: "image/picture with supervisor.jpg",
         sortOrder: 4
+    },
+    {
+        title: "GSDC IGNITE: CELEBRATE! — Team Photo",
+        description: "Celebrating Thanksgiving with the Great Sierra Development Corporation team.",
+        imageUrl: "/image/gsdc-ignite-celebrate-group-1.jpg",
+        sortOrder: 5
+    },
+    {
+        title: "GSDC IGNITE: CELEBRATE! — Evening Portrait",
+        description: "An evening portrait from the GSDC Thanksgiving celebration.",
+        imageUrl: "/image/gsdc-ignite-celebrate-portrait.jpg",
+        sortOrder: 6
+    },
+    {
+        title: "GSDC IGNITE: CELEBRATE! — Event Highlights",
+        description: "Highlights from the GSDC Thanksgiving party on November 28, 2026.",
+        imageUrl: "/image/gsdc-ignite-celebrate-group-1.jpg",
+        videoUrl: "/image/gsdc-ignite-celebrate-2026.mp4",
+        sortOrder: 7
     }
 ];
 
@@ -755,12 +774,36 @@ app.listen(PORT, async () => {
             // Self-healing check for newly introduced gallery collection
             const galleryCol = collection(db, 'gallery');
             const gallerySnap = await getDocs(galleryCol);
+            const duplicateTitles = new Set([
+                "GSDC IGNITE: CELEBRATE! — At the Table",
+                "GSDC IGNITE: CELEBRATE! — Good Company",
+                "GSDC IGNITE: CELEBRATE! — Team Gathering"
+            ]);
+            const duplicateItems = gallerySnap.docs.filter(item => duplicateTitles.has(item.data().title));
+            for (const item of duplicateItems) {
+                await deleteDoc(doc(db, 'gallery', item.id));
+            }
+            if (duplicateItems.length) {
+                console.log(`Removed ${duplicateItems.length} duplicate GSDC gallery photos.`);
+            }
+
             if (gallerySnap.empty) {
                 console.log('Gallery collection is empty! Seeding default gallery items...');
                 for (const gal of DEFAULT_GALLERY) {
                     await addDoc(galleryCol, gal);
                 }
                 console.log('Default gallery seeded successfully.');
+            } else {
+                const existingTitles = new Set(gallerySnap.docs.map(item => item.data().title));
+                const missingDefaults = DEFAULT_GALLERY.filter(item =>
+                    item.title.startsWith("GSDC IGNITE: CELEBRATE!") && !existingTitles.has(item.title)
+                );
+                for (const item of missingDefaults) {
+                    await addDoc(galleryCol, item);
+                }
+                if (missingDefaults.length) {
+                    console.log(`Seeded ${missingDefaults.length} missing default gallery items.`);
+                }
             }
         }
     } catch (err) {

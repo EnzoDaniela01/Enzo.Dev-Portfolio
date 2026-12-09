@@ -229,6 +229,28 @@ export const DEFAULT_GALLERY: GalleryItem[] = [
     imageUrl: '/image/picture with supervisor.jpg',
     sortOrder: 4,
   },
+  {
+    id: 'gal-gsdc-ignite-group-1',
+    title: 'GSDC IGNITE: CELEBRATE! — Team Photo',
+    description: 'Celebrating Thanksgiving with the Great Sierra Development Corporation team.',
+    imageUrl: '/image/gsdc-ignite-celebrate-group-1.jpg',
+    sortOrder: 5,
+  },
+  {
+    id: 'gal-gsdc-ignite-portrait',
+    title: 'GSDC IGNITE: CELEBRATE! — Evening Portrait',
+    description: 'An evening portrait from the GSDC Thanksgiving celebration.',
+    imageUrl: '/image/gsdc-ignite-celebrate-portrait.jpg',
+    sortOrder: 6,
+  },
+  {
+    id: 'gal-gsdc-ignite-video',
+    title: 'GSDC IGNITE: CELEBRATE! — Event Highlights',
+    description: 'Highlights from the GSDC Thanksgiving party on November 28, 2026.',
+    imageUrl: '/image/gsdc-ignite-celebrate-group-1.jpg',
+    videoUrl: '/image/gsdc-ignite-celebrate-2026.mp4',
+    sortOrder: 7,
+  },
 ];
 
 export const DEFAULT_TESTIMONIALS: Testimonial[] = [

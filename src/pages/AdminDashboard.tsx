@@ -266,6 +266,7 @@ export const AdminDashboard: React.FC = () => {
       title: '',
       description: '',
       imageUrl: '',
+      videoUrl: '',
       sortOrder: gallery.length + 1,
     });
     setIsGalleryModalOpen(true);
@@ -1107,9 +1108,19 @@ export const AdminDashboard: React.FC = () => {
                 <label className="text-[10px] uppercase opacity-40 block mb-1">Image URL</label>
                 <input
                   type="text"
-                  required
+                  required={!editingGalleryItem.videoUrl}
                   value={editingGalleryItem.imageUrl}
                   onChange={(e) => setEditingGalleryItem({ ...editingGalleryItem, imageUrl: e.target.value })}
+                  className="w-full bg-transparent border-b border-cream/10 py-1 text-xs focus:outline-none focus:border-accent text-cream"
+                />
+              </div>
+
+              <div>
+                <label className="text-[10px] uppercase opacity-40 block mb-1">Video URL (optional)</label>
+                <input
+                  type="text"
+                  value={editingGalleryItem.videoUrl || ''}
+                  onChange={(e) => setEditingGalleryItem({ ...editingGalleryItem, videoUrl: e.target.value })}
                   className="w-full bg-transparent border-b border-cream/10 py-1 text-xs focus:outline-none focus:border-accent text-cream"
                 />
               </div>

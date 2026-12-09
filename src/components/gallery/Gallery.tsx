@@ -139,14 +139,24 @@ export const Gallery: React.FC<GalleryProps> = ({ galleryItems, onImageClick }) 
           >
             <div className="gallery-item neu-surface-sm group overflow-hidden relative font-mono p-2">
               <div className="overflow-hidden aspect-[3/2] rounded-lg">
-                {item.imageUrl ? (
+                {item.videoUrl ? (
+                  <video
+                    src={item.videoUrl}
+                    poster={item.imageUrl}
+                    aria-label={item.title}
+                    controls
+                    preload="metadata"
+                    playsInline
+                    className="w-full h-full object-cover"
+                  />
+                ) : item.imageUrl ? (
                   <img
                     src={item.imageUrl}
                     alt={item.title}
                     loading="lazy"
                     decoding="async"
                     onClick={() => onImageClick(item.imageUrl, item.title)}
-                    className="previewable-img w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out cursor-zoom-in"
+                    className={`previewable-img w-full h-full ${item.id === 'gal-gsdc-ignite-portrait' ? 'object-contain bg-ink/5 dark:bg-cream/5' : 'object-cover'} grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out cursor-zoom-in`}
                   />
                 ) : (
                   <div className="w-full h-full bg-ink/5 dark:bg-cream/5 flex items-center justify-center">
