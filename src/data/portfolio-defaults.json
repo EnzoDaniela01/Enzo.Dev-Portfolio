@@ -106,6 +106,40 @@
         "Real-time movie catalog lookups with poster previews and metadata.",
         "Clean asynchronous API state handling across desktop and mobile viewports."
       ]
+    },
+    {
+      "id": "proj-gsdc-fct",
+      "title": "GSDC Fleet Operations — FCT App V4",
+      "description": "Corporate sign-in portal for GSDC Fleet Operations, with authorized access for fleet operations users.",
+      "imageUrl": "/image/fct-system-login.jpg",
+      "liveUrl": "https://fct.203.28.66.38.sslip.io:8443/login",
+      "tags": "Fleet Operations, Authentication, Internal System",
+      "category": "internal",
+      "badge": "Internal",
+      "sortOrder": 6,
+      "featured": false,
+      "highlights": [
+        "Fleet Operations sign-in screen for authorized corporate users.",
+        "Username or corporate email and password fields.",
+        "Access and password reset guidance for users."
+      ]
+    },
+    {
+      "id": "proj-gsdc-ticketing",
+      "title": "GSDC IT Ticketing System",
+      "description": "Client and support portal sign-in for submitting, managing, and tracking IT support requests.",
+      "imageUrl": "/image/it-ticketing-login.jpg",
+      "liveUrl": "https://itticketing.203.28.66.38.sslip.io:8443/login",
+      "tags": "IT Support, Ticketing, Client Portal",
+      "category": "internal",
+      "badge": "Internal",
+      "sortOrder": 7,
+      "featured": false,
+      "highlights": [
+        "Client support portal for submitting and tracking requests.",
+        "Work email and password sign-in.",
+        "New client account registration entry point."
+      ]
     }
   ],
   "experiences": [
